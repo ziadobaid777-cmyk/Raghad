@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%233D2C5E'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='bold' text-anchor='middle' fill='%23F4B6A0'%3ERW%3C/text%3E%3Ccircle cx='52' cy='12' r='5' fill='%23F4B6A0'/%3E%3C/svg%3E">
-<title>Raghad Wasel</title>
+<title>Raghad Wasel | Clinical Psychology Graduate</title>
+<meta name="description" content="Portfolio of Raghad Wasel (رغد واصل), a clinical psychology graduate from Kafr El-Sheikh University, Egypt, and founder of Innera for mental health awareness.">
+<meta name="author" content="Raghad Wasel">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Raghad Wasel | Clinical Psychology Graduate">
+<meta property="og:description" content="Portfolio of Raghad Wasel (رغد واصل), a clinical psychology graduate from Kafr El-Sheikh University, Egypt, and founder of Innera for mental health awareness.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Raghad Wasel", "alternateName": "رغد واصل", "description": "Portfolio of Raghad Wasel (رغد واصل), a clinical psychology graduate from Kafr El-Sheikh University, Egypt, and founder of Innera for mental health awareness.", "alumniOf": "Kafr El-Sheikh University", "address": {"@type": "PostalAddress", "addressLocality": "Kafr El-Sheikh", "addressCountry": "EG"}, "sameAs": ["https://linkedin.com/in/raghad-wasel-392210341"]}</script>
 <meta name="claude:search" content="A one-page portfolio for Raghad Wasel, a clinical psychology graduate. It shows training, research, the Innera awareness project, skills and contact links, in a soft lavender design with a cartoon portrait.">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700&family=Playfair+Display:wght@600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -270,14 +278,23 @@ add(document.querySelector('.hero .btn'),'mail');
 })();
 </script>
 <script>
-document.getElementById('send').addEventListener('click',()=>{
+document.getElementById('send').addEventListener('click',async()=>{
   const f=document.getElementById('cf');
   if(!f.reportValidity())return;
-  const em=document.getElementById('em').value, msg=document.getElementById('msg').value;
-  const a=document.createElement('a');
-  a.href='mailto:Raghadwasel44@gmail.com?subject='+encodeURIComponent('Message from your portfolio')+'&body='+encodeURIComponent(msg+'\n\nFrom: '+em);
-  a.click();
-  document.getElementById('st').textContent=document.documentElement.lang==='ar'?'المفروض برنامج الإيميل يفتح والرسالة جاهزة، دوس إرسال من هناك. لو ما فتحش، ابعت على Raghadwasel44@gmail.com.':'Your email app should open with the message ready. Press send there. If nothing opens, email Raghadwasel44@gmail.com directly.';
+  const b=document.getElementById('send'),st=document.getElementById('st'),msg=document.getElementById('msg');
+  const say=(en,ar)=>st.textContent=document.documentElement.lang==='ar'?ar:en;
+  b.disabled=true;say('Sending...','جاري الإرسال...');
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/Raghadwasel44@gmail.com',{method:'POST',
+      headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({email:document.getElementById('em').value,message:msg.value,_subject:'Message from your portfolio'})});
+    const d=await r.json();
+    if(!r.ok||String(d.success)!=='true')throw 0;
+    msg.value='';say('Your message was sent.','رسالتك اتبعتت.');
+  }catch(e){
+    say('The message was not sent. Email Raghadwasel44@gmail.com directly.','الرسالة ما اتبعتتش. ابعت على Raghadwasel44@gmail.com.');
+  }
+  b.disabled=false;
 });
 </script>
 <div class="looks" role="group" aria-label="Choose site colors">
@@ -335,6 +352,83 @@ btn.addEventListener('click',()=>{const next=document.documentElement.lang==='ar
 (()=>{const b=document.getElementById('lang');
 b.addEventListener('click',()=>{b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin')});
 b.addEventListener('animationend',()=>b.classList.remove('spin'));})();
+</script>
+<button type="button" class="cat" aria-label="Cat">
+<span class="meow" aria-hidden="true"></span>
+<svg viewBox="0 0 90 60" aria-hidden="true">
+<path class="tail" d="M18 34C4 32 4 14 14 10" fill="none" stroke="#E8955F" stroke-width="7" stroke-linecap="round"/>
+<g stroke="#C9784A" stroke-width="7" stroke-linecap="round"><path class="leg a" d="M26 42v13"/><path class="leg b" d="M36 42v13"/><path class="leg b" d="M52 42v13"/><path class="leg a" d="M62 42v13"/></g>
+<ellipse cx="42" cy="36" rx="28" ry="15" fill="#F2A66E"/>
+<path d="M54 18l3-15 11 10M71 13l11-10 1 16" fill="#F2A66E"/>
+<circle cx="69" cy="24" r="16" fill="#F2A66E"/>
+<g fill="#33202B"><circle cx="64" cy="22" r="2.5"/><circle cx="76" cy="22" r="2.5"/><path d="M67 28h6l-3 3z"/></g>
+</svg></button>
+<style>
+.cat{position:fixed;left:6rem;bottom:env(safe-area-inset-bottom,0px);z-index:25;width:4.5rem;padding:0;border:0;background:none;cursor:pointer;direction:ltr}
+.cat svg{display:block;width:100%}
+.meow{position:absolute;bottom:100%;left:50%;translate:-50% 0;background:var(--card);color:var(--ink);padding:.2rem .7rem;border-radius:99px;font-weight:700;white-space:nowrap}
+.meow:empty{display:none}
+@media(prefers-reduced-motion:no-preference){
+.cat{animation:walk 22s linear infinite}
+.cat svg{animation:turn 22s linear infinite}
+.cat:hover,.cat:hover svg,.cat:hover *{animation-play-state:paused}
+.leg{animation:step .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top}
+.leg.b{animation-direction:alternate-reverse}
+.tail{animation:wag 1s ease-in-out infinite alternate;transform-origin:18px 34px}
+}
+@keyframes walk{0%,100%{left:6rem}50%{left:calc(100% - 12rem)}}
+@keyframes turn{0%,49.9%{transform:scaleX(1)}50%,100%{transform:scaleX(-1)}}
+@keyframes step{from{rotate:18deg}to{rotate:-18deg}}
+@keyframes wag{to{rotate:18deg}}
+</style>
+<script>
+(()=>{const c=document.querySelector('.cat'),m=c.querySelector('.meow');let t;
+c.addEventListener('click',()=>{m.textContent=document.documentElement.lang==='ar'?'مياو!':'Meow!';clearTimeout(t);t=setTimeout(()=>m.textContent='',1500)});})();
+</script>
+<style>
+@media(prefers-reduced-motion:no-preference){
+.cat.jump{translate:0 -22px}
+.cat{transition:translate .25s cubic-bezier(.3,1.8,.5,1)}
+}
+</style>
+<script>
+(()=>{const c=document.querySelector('.cat'),m=c.querySelector('.meow');let last,t;
+const R=[
+['.arch','🙈 Shy!','🙈 مكسوفة!'],
+['h1','😻 That is her!','😻 دي هي!'],
+['#innera','💜 Innera','💜 Innera'],
+['.cf button','📮 Send it!','📮 ابعت!'],
+['.cf','✍️ Write to me','✍️ اكتبلي'],
+['#experience .item','👏 Bravo!','👏 برافو!'],
+['li','⭐ Skill!','⭐ مهارة!'],
+['.looks','🎨 Colors!','🎨 ألوان!'],
+['.lang','🌍 Language!','🌍 اللغة!'],
+['nav.top a','🐾 Let’s go!','🐾 يلا بينا!']];
+document.addEventListener('mouseover',e=>{
+  if(c.contains(e.target))return;
+  const r=R.find(r=>e.target.closest(r[0]));
+  const el=r&&e.target.closest(r[0]);
+  if(el===last)return; last=el;
+  if(!r)return;
+  m.textContent=document.documentElement.lang==='ar'?r[2]:r[1];
+  c.classList.add('jump');setTimeout(()=>c.classList.remove('jump'),300);
+  clearTimeout(t);t=setTimeout(()=>m.textContent='',1800);
+});})();
+</script>
+<script>
+(()=>{let ac;
+document.querySelector('.cat').addEventListener('click',()=>{
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+    const t=ac.currentTime,o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();
+    o.type='sawtooth';
+    o.frequency.setValueAtTime(520,t);o.frequency.linearRampToValueAtTime(820,t+.18);o.frequency.exponentialRampToValueAtTime(430,t+.7);
+    f.type='bandpass';f.Q.value=4;
+    f.frequency.setValueAtTime(900,t);f.frequency.linearRampToValueAtTime(2000,t+.25);f.frequency.linearRampToValueAtTime(800,t+.7);
+    g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.35,t+.08);g.gain.exponentialRampToValueAtTime(.001,t+.75);
+    o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+.8);
+  }catch(e){}
+});})();
 </script>
 </body>
 </html>
